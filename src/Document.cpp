@@ -95,3 +95,7 @@ void* Document::get_requirements_list_ptr()
 
 }
 
+DocType Document::get_doc_type()
+{
+    return doc_type;
+}

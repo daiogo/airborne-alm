@@ -375,7 +375,7 @@ void App::link_requirements()
         std::cout << std::endl << "-------------------" << std::endl << std::endl;
 
         // Fetch all requirements possible to link with this one
-        switch (selected_document->doc_type)
+        switch (selected_document->get_doc_type())
         {
         case DOC_CRS:
         case DOC_SDD:
@@ -449,7 +449,7 @@ void App::link_requirements()
             }
 
             // Link requirements both ways
-            switch (selected_document->doc_type)
+            switch (selected_document->get_doc_type())
             {
             case DOC_CRS:
                 primary_req_ptr->get_linked_hlrs()->push_back(secondary_id);
@@ -510,7 +510,7 @@ void App::edit_document()
     std::cout << "---Edit Document---" << std::endl;
 
     // Define custom sections by doc type
-    switch (selected_document->doc_type)
+    switch (selected_document->get_doc_type())
     {
     case DOC_CRS:
         overview_section_name = "System Overview";
@@ -572,7 +572,7 @@ void App::edit_document()
             break;
         case 5:
             std::cout << "Your current " << options[option-1] << " is: " << std::endl;
-            switch(selected_document->doc_type)
+            switch(selected_document->get_doc_type())
             {
             case DOC_CRS:
                 std::cout << selected_document->get_system_overview() << std::endl;

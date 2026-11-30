@@ -11,6 +11,7 @@ typedef enum {
     DOC_CRS = 1,
     DOC_SRD = 2,
     DOC_SDD = 3,
+    DOC_UNDEF = 4,
 } DocType;
 
 class Document {
@@ -21,16 +22,17 @@ protected:
     std::string referenced_docs;
     std::string acronyms;
     std::string appendix;
+    DocType doc_type;
 
 public:
-    DocType doc_type;   // Public DocType attribute to facilitate the identification of each context for custom actions
-
     std::string get_title();
     std::string get_purpose();
     std::string get_scope();
     std::string get_referenced_docs();
     std::string get_acronyms();
     std::string get_appendix();
+    DocType get_doc_type();
+
     void set_title(std::string value);
     void set_purpose(std::string value);
     void set_scope(std::string value);
@@ -45,7 +47,7 @@ public:
     virtual bool delete_requirement(std::string id) = 0;
     virtual std::list<Requirement*> fetch_requirements() = 0;
     virtual std::list<std::string>* get_requirement_ids() = 0;
-    virtual std::string export_reqs_to_markdown() = 0;  // Put here to avoid function duplication
+    virtual std::string export_reqs_to_markdown() = 0;  // Put here to avoid code duplication
 
     // From CRS, SRD and SDD
     virtual std::string get_system_overview();
