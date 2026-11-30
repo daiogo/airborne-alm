@@ -10,8 +10,7 @@
 typedef enum {
     DOC_CRS = 1,
     DOC_SRD = 2,
-    DOC_SDD = 3,
-    DOC_UNDEF = 4,
+    DOC_SDD = 3
 } DocType;
 
 class Document {

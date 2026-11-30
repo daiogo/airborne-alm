@@ -1,15 +1,10 @@
 #include "AirborneSystem.h"
 #include "JSONdb.h"
 
-std::string JSONdb::filepath;
-std::fstream JSONdb::file;
-
-/*
 JSONdb::JSONdb()
 {
-    filepath = "./db/airborne-alm-data.json";
+
 }
-*/
 
 void JSONdb::init()
 {

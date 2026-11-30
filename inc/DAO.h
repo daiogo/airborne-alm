@@ -1,16 +1,19 @@
 #pragma once
 
+#include "App.h"
 #include <string>
 #include <fstream>
 
+class App;
+
 class DAO {
 protected:
-    static std::string filepath;
-    static std::fstream file;
+    std::string filepath;
+    std::fstream file;
 
 public:
-    static void init();
-    static bool load();
-    static bool save();
+    virtual void init() = 0;
+    virtual bool save(App* app_ptr) = 0;
+    virtual bool load(App* app_ptr) = 0;
 };
 

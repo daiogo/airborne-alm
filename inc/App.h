@@ -1,8 +1,9 @@
 #pragma once
 
 #include "AirborneSystem.h"
-#include "JSONdb.h"
+#include "DAO.h"
 #include <vector>
+#include <memory>
 
 typedef enum {
     SYS = 1,
@@ -11,12 +12,15 @@ typedef enum {
     EXIT = 4,
 } UIState;
 
+class DAO;
+
 class App {
 private:
     std::vector<AirborneSystem> system_list;
     AirborneSystem *selected_context;
     Document *selected_document;
     UIState ui_state;
+    std::unique_ptr<DAO> dao_obj;
 
 public:
     App();

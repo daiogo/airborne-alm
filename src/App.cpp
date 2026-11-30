@@ -9,16 +9,17 @@
 
 App::App()
 {
-    // Start selecting document context
+    // Start selecting system context
     ui_state = SYS;
+    dao_obj = std::make_unique<JSONdb>();
 }
 
 void App::run()
 {
     // Init and load database
     std::cout << "Loading..." << std::endl;
-    JSONdb::init();
-    JSONdb::load(this);
+    dao_obj->init();
+    dao_obj->load(this);
 
     do {
         switch (ui_state)
@@ -41,7 +42,7 @@ void App::run()
     } while(ui_state != EXIT);
 
     std::cout << "Saving..." << std::endl;
-    JSONdb::save(this);
+    dao_obj->save(this);
     std::cout << "Exiting..." << std::endl;
 }
 

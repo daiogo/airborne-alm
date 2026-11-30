@@ -150,6 +150,26 @@
                     "rid": "FADEC-3",
                     "safety": false,
                     "type": 1
+                },
+                {
+                    "body": "sdikhbgfidsf",
+                    "comments": "sdf",
+                    "derived": false,
+                    "level": 0,
+                    "linked_hlrs": [],
+                    "rid": "FADEC-10",
+                    "safety": false,
+                    "type": 1
+                },
+                {
+                    "body": "fdgfdg",
+                    "comments": "wret",
+                    "derived": true,
+                    "level": 0,
+                    "linked_hlrs": [],
+                    "rid": "FADEC-11",
+                    "safety": true,
+                    "type": 0
                 }
             ],
             "scope": "Describe what will be done and what will not be done in this document.",
@@ -157,7 +177,7 @@
             "title": "CRS - Component Requirement Specification"
         },
         "dal": "A",
-        "id_count": 9,
+        "id_count": 11,
         "id_prefix": "FADEC",
         "name": "Motor",
         "sdd_doc": {
