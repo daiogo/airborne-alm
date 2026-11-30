@@ -6,12 +6,13 @@
 #include "Requirement.h"
 #include "UI.h"
 #include "JSONdb.h"
+#include "XMLdb.h"
 
 App::App()
 {
     // Start selecting system context
     ui_state = SYS;
-    dao_obj = std::make_unique<JSONdb>();
+    dao_obj = std::make_unique<JSONdb>();   // Change here to switch to XML
 }
 
 void App::run()

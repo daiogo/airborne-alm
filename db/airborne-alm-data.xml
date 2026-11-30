@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<airborne_systems>
+  <system>
+    <name>Motor</name>
+    <id_prefix>FADEC</id_prefix>
+    <id_count>2</id_count>
+    <dal>A</dal>
+    <crs_doc>
+      <system_overview>This is the CRS system overview</system_overview>
+      <title>CRS - Component System Requirements</title>
+      <purpose>Describe here the goal for which this document is being written.</purpose>
+      <scope>Describe what will be done and what will not be done in this document.</scope>
+      <referenced_docs>List all documents referenced to the project. It can be other project documents, industry standards, textbooks, etc.</referenced_docs>
+      <acronyms>N/A</acronyms>
+      <appendix>N/A</appendix>
+      <requirements>
+        <requirement>
+          <rid>FADEC-1</rid>
+          <body>dfhggfh</body>
+          <comments>gfhgfh</comments>
+          <type>1</type>
+          <level>0</level>
+          <safety>0</safety>
+          <derived>0</derived>
+          <linked_hlrs>
+            <id>FADEC-2</id>
+          </linked_hlrs>
+        </requirement>
+      </requirements>
+    </crs_doc>
+    <srd_doc>
+      <software_overview>This is the SRD software overview</software_overview>
+      <title>SRD - Software Requirements Description</title>
+      <purpose>Describe here the goal for which this document is being written.</purpose>
+      <scope>Describe what will be done and what will not be done in this document.</scope>
+      <referenced_docs>List all documents referenced to the project. It can be other project documents, industry standards, textbooks, etc.</referenced_docs>
+      <acronyms>N/A</acronyms>
+      <appendix>N/A</appendix>
+      <requirements>
+        <requirement>
+          <rid>FADEC-2</rid>
+          <body>gfhjgfdh</body>
+          <comments>sdgfdsg</comments>
+          <type>0</type>
+          <level>1</level>
+          <safety>1</safety>
+          <derived>1</derived>
+          <linked_srats>
+            <id>FADEC-1</id>
+          </linked_srats>
+          <linked_llrs>
+          </linked_llrs>
+        </requirement>
+      </requirements>
+    </srd_doc>
+    <sdd_doc>
+      <design_overview>This is the SDD design overview.</design_overview>
+      <title>SDD - Software Design Description</title>
+      <purpose>Describe here the goal for which this document is being written.</purpose>
+      <scope>Describe what will be done and what will not be done in this document.</scope>
+      <referenced_docs>List all documents referenced to the project. It can be other project documents, industry standards, textbooks, etc.</referenced_docs>
+      <acronyms>N/A</acronyms>
+      <appendix>N/A</appendix>
+      <requirements>
+      </requirements>
+    </sdd_doc>
+  </system>
+</airborne_systems>
