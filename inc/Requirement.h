@@ -44,7 +44,6 @@ public:
     void set_safety(bool s);
     void set_derived(bool d);
 
-
     virtual std::list<std::string>* get_linked_srats();
     virtual std::list<std::string>* get_linked_hlrs();
     virtual std::list<std::string>* get_linked_llrs();

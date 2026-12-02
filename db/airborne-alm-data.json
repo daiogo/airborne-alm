@@ -24,7 +24,7 @@
             "title": "CRS - Component Requirement Specification"
         },
         "dal": "A",
-        "id_count": 6,
+        "id_count": 7,
         "id_prefix": "LG",
         "name": "Landing Gear",
         "sdd_doc": {
@@ -44,6 +44,16 @@
                     ],
                     "rid": "LG-4",
                     "safety": true,
+                    "type": 1
+                },
+                {
+                    "body": "ojhfdsf",
+                    "comments": "sdggsdf",
+                    "derived": false,
+                    "level": 2,
+                    "linked_hlrs": [],
+                    "rid": "LG-7",
+                    "safety": false,
                     "type": 1
                 }
             ],

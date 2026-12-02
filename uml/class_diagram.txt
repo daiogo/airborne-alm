@@ -2,13 +2,23 @@
 
 ' RELATIONSHIPS
 
+App <-- UI
+
+App o-- DAO
+App *-- AirborneSystem 
+
+DAO <|-- JSONdb
+DAO <|-- XMLdb
+
 AirborneSystem *-- CRS
 AirborneSystem *-- SRD
 AirborneSystem *-- SDD
 
-Document <|-- CRS
-Document <|-- SRD
-Document <|-- SDD
+Document <|-- ReqDocument
+
+ReqDocument <|-- CRS
+ReqDocument <|-- SRD
+ReqDocument <|-- SDD
 
 CRS o-- SRATS
 SRD o-- HLR
@@ -26,78 +36,218 @@ HLR --> LLR
 ' Force CRS, SRD and SDD to the same visual level
 CRS -[hidden]right- SRD
 SRD -[hidden]right- SDD
+CRS -[hidden]down- Requirement 
+UI -[hidden]right- App
 
 ' CLASS DECLARATIONS
+
+abstract class DAO {
+#filepath: string
+#file: fstream
++{abstract}init(): void
++{abstract}save(app_ptr: App*): bool
++{abstract}load(app_ptr: App*): bool
+}
+
+class JSONdb {
++init(): void
++save(app_ptr: App*): bool
++{static}save_document(doc_ptr: Document*): json
++load(app_ptr: App*): bool
++{static}load_document(doc_ptr: Document*, json_doc: json): void
+}
+
+class XMLdb {
++init(): void
++save(app_ptr: App*): bool
++{static}save_document(doc_ptr: Document*): string
++load(app_ptr: App*): bool
++{static}load_document(doc_ptr: Document*, xml_doc: string*): void
+}
+
+class App {
+-system_list: list<AirborneSystem>
+-selected_context: AirborneSystem*
+-selected_document: Document*
+-ui_state: UIState
+-dao_obj: unique_ptr<DAO>
++App()
++run(): void
++select_system(): UIState
++select_document(): UIState
++select_action(): UIState
++create_requirement(): void
++read_requirement(): void
++update_requirement(): void
++delete_requirement(): void
++link_requirements(): void
++edit_document(): void
++export_document(): void
++create_system(): void
++present_req_edit_options(req_ptr: Requirement*): void
++print_requirement(req_ptr: Requirement*): void
++get_system_list(): vector<AirborneSystem>*
+}
+
+class UI <namespace>{
++options_dialog(question: string, options:vector<string>&): int
++string_dialog(question: string): string
+}
 
 class AirborneSystem {
 -name: string
 -id_prefix: string
+-id_count: unsigned int
+-dal: string
 -crs_doc: CRS
 -srd_doc: SRD
 -sdd_doc: SDD
--dal: char
++AirborneSystem()
++AirborneSystem(n: string, i:string, d: string)
++get_name(): string
++get_id_prefix(): string
++get_id_count(): unsigned int
++get_dal(): string
++get_and increment_id_count(): string
++set_name(n: string): void
++set_id_prefix(p: string): void
++set_id_count(c: unsigned int): void
++set_dal(d: string): void
++get_crs(): CRS*
++get_srd(): SRD*
++get_sdd(): SDD*
 }
 
 class Requirement {
--rid: string
--title: string
--description: string
--version: int
--type: enum
--safety: enum
--derived: bool
--comments: string
-+display(): void
-+edit(): void
-+delete(): void
+#rid: string
+#body: string
+#comments: string
+#type: ReqType
+#level: ReqLevel
+#safety: bool
+#derived: bool
++Requirement()
++Requirement(id: string, b: string, c: string, t: ReqType, s: bool, d: bool)
++get_rid(): string
++get_body(): string
++get_comments(): string
++get_type(): ReqType
++get_level(): ReqLevel
++get_safety(): bool
++get_derived(): bool
++set_rid(id: string): void
++set_body(b: string): void
++set_comments(c: string): void
++set_type(t: ReqType): void
++set_level(l: ReqLevel): void
++set_safety(s: bool): void
++set_derived(d: bool): void
++{abstract}get_linked_srats(): list<string>*
++{abstract}get_linked_hlrs(): list<string>*
++{abstract}get_linked_llrs(): list<string>*
 }
 
-class Document {
--title: string
--purpose: string
--scope: string
--referenced_docs: string
--requirements: string
--acronyms: string
--appendix: string
-+export(): void
+abstract class Document {
+#title: string
+#purpose: string
+#scope: string
+#referenced_docs: string
+#acronyms: string
+#appendix: string
+#doc_type: DocType
++get_title(): string
++get_purpose(): string
++get_scope(): string
++get_referenced_docs(): string
++get_acronyms(): string
++get_appendix(): string
++get_doc_type(): DocType
++set_title(value: string): void
++set_purpose(value: string): void
++set_scope(value: string): void
++set_referenced_docs(value: string): void
++set_acronyms(value: string): void
++set_appendix(value: string): void
++{abstract}add_requirement(Requirement req): void
++{abstract}get_requirement_ptr(string id): Requirement*
++{abstract}delete_requirement(string id): bool
++{abstract}fetch_requirements(): list<Requirement*>
++{abstract}get_requirement_ids(): list<string>*
++{abstract}export_reqs_to_markdown(): string
++{abstract}export_document(): string
++{abstract}get_system_overview(): string
++{abstract}set_system_overview(value: string): void
++{abstract}get_software_overview(): string
++{abstract}set_software_overview(value: string): void
++{abstract}get_design_overview(): string
++{abstract}set_design_overview(value: string): void
++{abstract}get_requirements_list_ptr(): void*
+}
+
+note right of ReqDocument : T may be SRATS, HLR or LLR
+class ReqDocument <template>{
+#requirements: list<T>
+#all_ids: list<string>
++add_requirement(req: Requirement): void
++get_requirement_ptr(id: string): Requirement*
++delete_requirement(string id): bool
++fetch_requirements(): list<Requirement*>
++get_requirement_ids(): list<string>*
++export_reqs_to_markdown(): string
++get_requirements_list_ptr(): list<T>*
 }
 
 class CRS {
--srats_list: SRATS list
 -system_overview: string
 +CRS()
++export_document(): string
++get_system_overview(): string
++set_system_overview(value: string): void
 }
+
 
 class SRD {
--hlr_list: HLR list
 -software_overview: string
 +SRD()
++export_document(): string
++get_software_overview(): string
++set_software_overview(value: string): void
 }
 
+
 class SDD {
--llr_list: LLR list
 -design_overview: string
 +SDD()
++export_document(): string
++get_design_overview(): string
++set_design_overview(value: string): void
 }
 
 class SRATS {
--linked_hlrs: HLR list
+-linked_hlrs: list<HLR>
 +SRATS()
-+~SRATS()
++SRATS(req: Requirement)
++get_linked_hlrs(): list<string>*
++set_linked_hlrs(value: list<string>): void
 }
 
 class HLR {
--linked_srats: SRATS list
--linked_llrs: LLR list
+-linked_srats: list<SRATS>
+-linked_llrs: list<LLR>
 +HLR()
-+~HLR()
++HLR(req: Requirement)
++get_linked_srats(): list<string>*
++get_linked_llrs(): list<string>*
++set_linked_srats(value: list<string>): void
++set_linked_llrs(value: list<string>): void
 }
 
 class LLR {
--linked_hlrs: HLR list
+-linked_hlrs: list<HLR>
 +LLR()
-+~LLR()
++LLR(req: Requirement)
++get_linked_hlrs(): list<string>*
++set_linked_hlrs(value: list<string>): void
 }
 
 @enduml
