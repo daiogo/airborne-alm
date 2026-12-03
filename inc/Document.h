@@ -39,7 +39,7 @@ public:
     void set_acronyms(std::string value);
     void set_appendix(std::string value);
 
-    // From ReqDocument
+    // For ReqDocument
     virtual void add_requirement(Requirement req) = 0;
     virtual Requirement* get_requirement_ptr(std::string id) = 0;
     virtual bool delete_requirement(std::string id) = 0;
@@ -47,7 +47,7 @@ public:
     virtual std::list<std::string>* get_requirement_ids() = 0;
     virtual std::string export_reqs_to_markdown() = 0;  // Put here to avoid code duplication
 
-    // From CRS, SRD and SDD
+    // For CRS, SRD and SDD
     virtual std::string export_document() = 0;
     virtual std::string get_system_overview();
     virtual void set_system_overview(std::string value);

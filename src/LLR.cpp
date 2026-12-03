@@ -1,16 +1,8 @@
 #include "LLR.h"
 
-LLR::LLR()//(std::string id, std::string b, std::string c, ReqType t, ReqLevel l, bool s, bool d)
+LLR::LLR()
 {
-    /*
-    rid = id;
-    body = b;
-    comments = c;
-    type = t;
-    level = l;
-    safety = s;
-    derived = d;
-    */
+
 }
 
 LLR::LLR(Requirement req)

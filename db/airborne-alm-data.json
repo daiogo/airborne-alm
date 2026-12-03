@@ -1,122 +1,99 @@
 [
     {
         "crs_doc": {
-            "acronyms": "",
-            "appendix": "",
-            "purpose": "",
-            "referenced_docs": "",
+            "acronyms": "N/A",
+            "appendix": "N/A",
+            "purpose": "Describe here the goal for which this document is being written.",
+            "referenced_docs": "List all documents referenced to the project. It can be other project documents, industry standards, textbooks, etc.",
             "requirements": [
                 {
-                    "body": "asdhasd",
-                    "comments": "asdasd",
+                    "body": "If the Engine Temperature is greater than 300C, then the FADEC shall set the Engine Overtemperature fault.",
+                    "comments": "N/A",
                     "derived": false,
                     "level": 0,
                     "linked_hlrs": [
-                        "LG-1"
+                        "FADEC-2"
                     ],
-                    "rid": "LG-5",
-                    "safety": false,
+                    "rid": "FADEC-1",
+                    "safety": true,
                     "type": 1
+                },
+                {
+                    "body": "The control loop of the FADEC shall run every 500us.",
+                    "comments": "N/A",
+                    "derived": true,
+                    "level": 0,
+                    "linked_hlrs": [],
+                    "rid": "FADEC-5",
+                    "safety": false,
+                    "type": 0
                 }
             ],
-            "scope": "",
-            "system_overview": "",
-            "title": "CRS - Component Requirement Specification"
+            "scope": "Describe what will be done and what will not be done in this document.",
+            "system_overview": "This is the CRS system overview",
+            "title": "CRS - Component System Requirements"
         },
-        "dal": "A",
-        "id_count": 7,
-        "id_prefix": "LG",
-        "name": "Landing Gear",
+        "dal": "B",
+        "id_count": 5,
+        "id_prefix": "FADEC",
+        "name": "Jet Engine",
         "sdd_doc": {
-            "acronyms": "",
-            "appendix": "",
-            "design_overview": "",
-            "purpose": "",
-            "referenced_docs": "",
+            "acronyms": "N/A",
+            "appendix": "N/A",
+            "design_overview": "This is the SDD design overview.",
+            "purpose": "Describe here the goal for which this document is being written.",
+            "referenced_docs": "List all documents referenced to the project. It can be other project documents, industry standards, textbooks, etc.",
             "requirements": [
                 {
-                    "body": "dfgdfgfd",
-                    "comments": "asdas",
+                    "body": "If the Engine Temperature is greater than 300C, the Engine Overtemperature CBIT shall set the Engine Overtemperature fault.",
+                    "comments": "N/A",
                     "derived": false,
                     "level": 2,
                     "linked_hlrs": [
-                        "LG-1"
+                        "FADEC-2"
                     ],
-                    "rid": "LG-4",
+                    "rid": "FADEC-3",
                     "safety": true,
                     "type": 1
                 },
                 {
-                    "body": "ojhfdsf",
-                    "comments": "sdggsdf",
-                    "derived": false,
+                    "body": "At every 2ms, the Watchdog Strobe function shall toggle the Watchdog pin.",
+                    "comments": "This is derived because the Watchdog function is not defined at system level. ",
+                    "derived": true,
                     "level": 2,
                     "linked_hlrs": [],
-                    "rid": "LG-7",
+                    "rid": "FADEC-4",
                     "safety": false,
                     "type": 1
                 }
             ],
-            "scope": "",
+            "scope": "Describe what will be done and what will not be done in this document.",
             "title": "SDD - Software Design Description"
         },
         "srd_doc": {
-            "acronyms": "",
-            "appendix": "",
-            "purpose": "",
-            "referenced_docs": "",
+            "acronyms": "N/A",
+            "appendix": "N/A",
+            "purpose": "Describe here the goal for which this document is being written.",
+            "referenced_docs": "List all documents referenced to the project. It can be other project documents, industry standards, textbooks, etc.",
             "requirements": [
                 {
-                    "body": "sdfdsf",
-                    "comments": "sdf",
-                    "derived": true,
+                    "body": "If the Engine Temperature is greater than 300C, the FADEC-SW shall set the Engine Overtemperature bit in the CAN message Temperature Monitor.",
+                    "comments": "N/A",
+                    "derived": false,
                     "level": 1,
                     "linked_llrs": [
-                        "LG-4"
+                        "FADEC-3"
                     ],
                     "linked_srats": [
-                        "LG-5"
+                        "FADEC-1"
                     ],
-                    "rid": "LG-1",
+                    "rid": "FADEC-2",
                     "safety": true,
-                    "type": 0
-                },
-                {
-                    "body": "fgfd",
-                    "comments": "fdgdf",
-                    "derived": false,
-                    "level": 1,
-                    "linked_llrs": [],
-                    "linked_srats": [],
-                    "rid": "LG-2",
-                    "safety": false,
                     "type": 1
-                },
-                {
-                    "body": "1",
-                    "comments": "fdgdg",
-                    "derived": true,
-                    "level": 1,
-                    "linked_llrs": [],
-                    "linked_srats": [],
-                    "rid": "LG-3",
-                    "safety": true,
-                    "type": 0
-                },
-                {
-                    "body": "meh",
-                    "comments": "meh",
-                    "derived": false,
-                    "level": 1,
-                    "linked_llrs": [],
-                    "linked_srats": [],
-                    "rid": "LG-6",
-                    "safety": true,
-                    "type": 0
                 }
             ],
-            "scope": "",
-            "software_overview": "",
+            "scope": "Describe what will be done and what will not be done in this document.",
+            "software_overview": "This is the SRD software overview",
             "title": "SRD - Software Requirements Description"
         }
     },
@@ -126,112 +103,20 @@
             "appendix": "N/A",
             "purpose": "Describe here the goal for which this document is being written.",
             "referenced_docs": "List all documents referenced to the project. It can be other project documents, industry standards, textbooks, etc.",
-            "requirements": [
-                {
-                    "body": "test1",
-                    "comments": "meh",
-                    "derived": false,
-                    "level": 0,
-                    "linked_hlrs": [
-                        "FADEC-4"
-                    ],
-                    "rid": "FADEC-1",
-                    "safety": false,
-                    "type": 1
-                },
-                {
-                    "body": "test2",
-                    "comments": "meh",
-                    "derived": true,
-                    "level": 0,
-                    "linked_hlrs": [
-                        "FADEC-4"
-                    ],
-                    "rid": "FADEC-2",
-                    "safety": true,
-                    "type": 0
-                },
-                {
-                    "body": "test3",
-                    "comments": "meh",
-                    "derived": false,
-                    "level": 0,
-                    "linked_hlrs": [],
-                    "rid": "FADEC-3",
-                    "safety": false,
-                    "type": 1
-                },
-                {
-                    "body": "sdikhbgfidsf",
-                    "comments": "sdf",
-                    "derived": false,
-                    "level": 0,
-                    "linked_hlrs": [],
-                    "rid": "FADEC-10",
-                    "safety": false,
-                    "type": 1
-                },
-                {
-                    "body": "fdgfdg",
-                    "comments": "wret",
-                    "derived": true,
-                    "level": 0,
-                    "linked_hlrs": [],
-                    "rid": "FADEC-11",
-                    "safety": true,
-                    "type": 0
-                }
-            ],
             "scope": "Describe what will be done and what will not be done in this document.",
             "system_overview": "This is the CRS system overview",
-            "title": "CRS - Component Requirement Specification"
+            "title": "CRS - Component System Requirements"
         },
         "dal": "A",
-        "id_count": 11,
-        "id_prefix": "FADEC",
-        "name": "Motor",
+        "id_count": 0,
+        "id_prefix": "FCC",
+        "name": "Flight Control Computer",
         "sdd_doc": {
             "acronyms": "N/A",
             "appendix": "N/A",
-            "design_overview": "This is the SDD design overview",
+            "design_overview": "This is the SDD design overview.",
             "purpose": "Describe here the goal for which this document is being written.",
             "referenced_docs": "List all documents referenced to the project. It can be other project documents, industry standards, textbooks, etc.",
-            "requirements": [
-                {
-                    "body": "test7",
-                    "comments": "meh",
-                    "derived": false,
-                    "level": 2,
-                    "linked_hlrs": null,
-                    "rid": "FADEC-7",
-                    "safety": false,
-                    "type": 1
-                },
-                {
-                    "body": "test8",
-                    "comments": "meh",
-                    "derived": true,
-                    "level": 2,
-                    "linked_hlrs": [
-                        "FADEC-4"
-                    ],
-                    "rid": "FADEC-8",
-                    "safety": true,
-                    "type": 0
-                },
-                {
-                    "body": "test9",
-                    "comments": "meh",
-                    "derived": false,
-                    "level": 2,
-                    "linked_hlrs": [
-                        "FADEC-4"
-                    ],
-                    "rid": "FADEC-9",
-                    "safety": false,
-                    "type": 1
-                }
-            ],
             "scope": "Describe what will be done and what will not be done in this document.",
             "title": "SDD - Software Design Description"
         },
@@ -240,47 +125,6 @@
             "appendix": "N/A",
             "purpose": "Describe here the goal for which this document is being written.",
             "referenced_docs": "List all documents referenced to the project. It can be other project documents, industry standards, textbooks, etc.",
-            "requirements": [
-                {
-                    "body": "test4",
-                    "comments": "meh",
-                    "derived": true,
-                    "level": 1,
-                    "linked_llrs": [
-                        "FADEC-8",
-                        "FADEC-9"
-                    ],
-                    "linked_srats": [
-                        "FADEC-1",
-                        "FADEC-2"
-                    ],
-                    "rid": "FADEC-4",
-                    "safety": true,
-                    "type": 0
-                },
-                {
-                    "body": "test5",
-                    "comments": "meh",
-                    "derived": false,
-                    "level": 1,
-                    "linked_llrs": [],
-                    "linked_srats": [],
-                    "rid": "FADEC-5",
-                    "safety": false,
-                    "type": 0
-                },
-                {
-                    "body": "test6",
-                    "comments": "meh",
-                    "derived": true,
-                    "level": 1,
-                    "linked_llrs": [],
-                    "linked_srats": [],
-                    "rid": "FADEC-6",
-                    "safety": true,
-                    "type": 0
-                }
-            ],
             "scope": "Describe what will be done and what will not be done in this document.",
             "software_overview": "This is the SRD software overview",
             "title": "SRD - Software Requirements Description"

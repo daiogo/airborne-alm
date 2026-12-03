@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <airborne_systems>
   <system>
-    <name>Motor</name>
-    <id_prefix>FADEC</id_prefix>
-    <id_count>2</id_count>
-    <dal>A</dal>
+    <name>Landing Gear</name>
+    <id_prefix>LG</id_prefix>
+    <id_count>1</id_count>
+    <dal>C</dal>
     <crs_doc>
       <system_overview>This is the CRS system overview</system_overview>
       <title>CRS - Component System Requirements</title>
@@ -14,18 +14,6 @@
       <acronyms>N/A</acronyms>
       <appendix>N/A</appendix>
       <requirements>
-        <requirement>
-          <rid>FADEC-1</rid>
-          <body>dfhggfh</body>
-          <comments>gfhgfh</comments>
-          <type>1</type>
-          <level>0</level>
-          <safety>0</safety>
-          <derived>0</derived>
-          <linked_hlrs>
-            <id>FADEC-2</id>
-          </linked_hlrs>
-        </requirement>
       </requirements>
     </crs_doc>
     <srd_doc>
@@ -38,15 +26,14 @@
       <appendix>N/A</appendix>
       <requirements>
         <requirement>
-          <rid>FADEC-2</rid>
-          <body>gfhjgfdh</body>
-          <comments>sdgfdsg</comments>
-          <type>0</type>
+          <rid>LG-1</rid>
+          <body>The LG-SW shall transmit a Status CAN Message at every 100ms.</body>
+          <comments>N/A</comments>
+          <type>1</type>
           <level>1</level>
-          <safety>1</safety>
-          <derived>1</derived>
+          <safety>0</safety>
+          <derived>0</derived>
           <linked_srats>
-            <id>FADEC-1</id>
           </linked_srats>
           <linked_llrs>
           </linked_llrs>

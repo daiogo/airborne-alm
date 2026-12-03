@@ -13,7 +13,6 @@ Requirement::Requirement(std::string id, std::string b, std::string c, ReqType t
     type = t;
     safety = s;
     derived = d;
-    //level = LEVEL_UNDEF;
 }
 
 std::string Requirement::get_rid()

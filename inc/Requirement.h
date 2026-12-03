@@ -7,12 +7,11 @@ typedef enum {
     LEVEL_SRATS = 0,
     LEVEL_HLR = 1,
     LEVEL_LLR = 2,
-    LEVEL_UNDEF = 3,
 } ReqLevel;
 
 typedef enum {
-    FUNCTIONAL = 0,
-    NON_FUNCTIONAL = 1,
+    NON_FUNCTIONAL = 0,
+    FUNCTIONAL = 1,
 } ReqType;
 
 class Requirement {
@@ -20,7 +19,6 @@ protected:
     std::string rid;
     std::string body;
     std::string comments;
-    //int version;
     ReqType type;
     ReqLevel level;
     bool safety;

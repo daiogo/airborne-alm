@@ -12,7 +12,17 @@ App::App()
 {
     // Start selecting system context
     ui_state = SYS;
-    dao_obj = std::make_unique<JSONdb>();   // Change here to switch to XML
+
+    // Select the database source
+    int option = UI::options_dialog("Select a database: ", {"JSON", "XML"});
+    if (option == 2)
+    {
+        dao_obj = std::make_unique<XMLdb>();
+    }
+    else
+    {
+        dao_obj = std::make_unique<JSONdb>();
+    }
 }
 
 void App::run()
